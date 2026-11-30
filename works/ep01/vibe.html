@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NO.01 损失厌恶 · Vibe 交互版</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: #141210;
+    color: #F4EFE2;
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px 16px;
+    gap: 10px;
+  }
+  .stage-shell {
+    position: relative;
+    width: min(100%, 1160px);
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #8B765E;
+    cursor: pointer;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  }
+  #stage { width: 100%; height: 100%; display: block; }
+  .play-overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(18, 12, 6, 0.25); transition: opacity 0.2s ease; pointer-events: none;
+  }
+  .play-overlay.hidden { opacity: 0; }
+  .play-circle {
+    width: 74px; height: 74px; border-radius: 50%; background: rgba(185, 28, 28, 0.92);
+    border: 3px solid #FAF5E8; display: flex; align-items: center; justify-content: center;
+  }
+  .play-tri {
+    width: 0; height: 0; border-left: 22px solid #FAF5E8;
+    border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px;
+  }
+  .controls {
+    width: min(100%, 1160px); background: #211D19; border: 1px solid #3A322B;
+    border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  button.btn {
+    background: #B91C1C; color: #FAF5E8; border: none; border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  button.btn-sec {
+    background: #322B24; color: #EAE1CE; border: 1px solid #4A4036; border-radius: 7px;
+    padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.btn-sec.active { background: #F4C44E; color: #24190C; border-color: #F4C44E; }
+  .scrubber { flex: 1; min-width: 140px; accent-color: #D49E35; cursor: pointer; }
+  .timecode { font-family: ui-monospace, monospace; font-size: 12px; color: #DFD5C0; }
+  .tilt-row { justify-content: space-between; font-size: 12px; color: #CBBFA8; border-top: 1px solid #342D26; padding-top: 8px; }
+  .tilt-ctrl { display: flex; align-items: center; gap: 8px; }
+  .tilt-ctrl input { width: 120px; accent-color: #B91C1C; }
+</style>
+</head>
+<body>
+  <div class="stage-shell" id="shell">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div class="play-overlay" id="overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+  </div>
+  <div class="controls">
+    <div class="row">
+      <button class="btn" id="playBtn">▶ 播放</button>
+      <button class="btn-sec" id="restartBtn">↺ 重播</button>
+      <input type="range" class="scrubber" id="scrub" min="0" max="62.855" step="0.01" value="0" />
+      <span class="timecode" id="timecode">00.00 / 62.85s</span>
+    </div>
+    <div class="row" id="chapters"></div>
+    <div class="row tilt-row">
+      <span>Vibe 实时引擎 · 60fps 代码直出</span>
+      <div class="tilt-ctrl">
+        <label for="tiltSlider">Act 2 天平互动：</label>
+        <input type="range" id="tiltSlider" min="-15" max="15" step="0.5" value="0" />
+        <button class="btn-sec" id="tiltAutoBtn">自动</button>
+      </div>
+    </div>
+  </div>
+  <audio id="audio" src="audio_master.mp3" preload="auto"></audio>
+  <script src="timeline_data.js"></script>
+  <script src="engine.js"></script>
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const scrub = document.getElementById('scrub');
+    const timecode = document.getElementById('timecode');
+    const overlay = document.getElementById('overlay');
+    const shell = document.getElementById('shell');
+    const chaptersEl = document.getElementById('chapters');
+    const tiltSlider = document.getElementById('tiltSlider');
+    const tiltAutoBtn = document.getElementById('tiltAutoBtn');
+    const DATA = window.TIMELINE_DATA;
+    const TOTAL = DATA.total_duration;
+    scrub.max = TOTAL.toFixed(3);
+    let ASSETS = null, manualTilt = null, curT = 0;
+
+    const chapters = [
+      { label: '1 · 钩子', t: 0.35 },
+      { label: '2 · 大脑天平', t: DATA.beats.act2_start },
+      { label: '3 · 进化根源', t: DATA.beats.act3_start },
+      { label: '4 · 三大陷阱', t: DATA.beats.act4_start },
+      { label: '5 · 止损金句', t: DATA.beats.act5_start },
+    ];
+    chapters.forEach((ch) => {
+      const btn = document.createElement('button');
+      btn.className = 'btn-sec';
+      btn.textContent = ch.label;
+      btn.onclick = () => { curT = ch.t; audio.currentTime = ch.t; draw(curT); };
+      chaptersEl.appendChild(btn);
+    });
+
+    function loadImg(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+    function draw(t) {
+      if (!ASSETS) return;
+      window.VibeEngine.renderFrame(ctx, t, ASSETS, DATA, { manualTilt });
+      scrub.value = t.toFixed(2);
+      timecode.textContent = `${t.toFixed(2).padStart(5, '0')} / ${TOTAL.toFixed(2)}s`;
+      const btns = chaptersEl.querySelectorAll('button');
+      let idx = 0;
+      chapters.forEach((c, i) => { if (t >= c.t - 0.1) idx = i; });
+      btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+    function togglePlay() {
+      if (audio.paused) {
+        if (audio.currentTime >= TOTAL - 0.1) audio.currentTime = 0;
+        audio.play();
+      } else { audio.pause(); }
+    }
+    playBtn.onclick = togglePlay;
+    shell.onclick = togglePlay;
+    restartBtn.onclick = () => { audio.currentTime = 0; curT = 0; audio.play(); };
+    scrub.oninput = () => { curT = parseFloat(scrub.value); audio.currentTime = curT; draw(curT); };
+    tiltSlider.oninput = () => {
+      manualTilt = parseFloat(tiltSlider.value);
+      if (curT < DATA.beats.scale || curT > DATA.beats.act3_start) { curT = DATA.beats.pain100 + 0.6; audio.currentTime = curT; }
+      draw(curT);
+    };
+    tiltAutoBtn.onclick = () => { manualTilt = null; draw(curT); };
+    audio.addEventListener('play', () => { playBtn.textContent = '⏸ 暂停'; overlay.classList.add('hidden'); });
+    audio.addEventListener('pause', () => { playBtn.textContent = '▶ 播放'; overlay.classList.remove('hidden'); });
+    window.addEventListener('message', (e) => { if (e.data === 'pause') audio.pause(); });
+    function tick() { if (!audio.paused) { curT = audio.currentTime; draw(curT); } requestAnimationFrame(tick); }
+    (async () => {
+      await document.fonts.ready;
+      const [bg, happy, shocked, hand] = await Promise.all([
+        loadImg('assets/bg_kraft_1080p.jpg'),
+        loadImg('assets/cutout_happy.png'),
+        loadImg('assets/cutout_shocked.png'),
+        loadImg('assets/cutout_hand.png'),
+      ]);
+      ASSETS = { bg, happy, shocked, hand };
+      draw(0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

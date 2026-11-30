@@ -1523,6 +1523,553 @@
       transform: translateY(0);
     }
 
+    /* 3.5 AI 作品库（抖音 3:4 封面墙 + 弹窗视频播放 + 发布工作台） */
+    .works-studio-bar {
+      border-radius: 24px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm), var(--inner-gloss);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .works-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .work-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .work-stat-chip strong {
+      font-family: var(--font-latin);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-stat-chip.stat-draft strong { color: var(--pastel-peach-ink); }
+    .work-stat-chip.stat-pub strong { color: var(--pastel-mint-ink); }
+    .work-stat-chip.stat-topic {
+      background-color: var(--pastel-lavender-bg);
+      color: var(--pastel-lavender-ink);
+      border-color: transparent;
+    }
+
+    .works-motto {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      max-width: 440px;
+      text-align: right;
+    }
+
+    .works-motto em {
+      font-style: normal;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .work-card {
+      border-radius: 24px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm), var(--inner-gloss);
+      padding: 10px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-float), var(--inner-gloss);
+      border-color: var(--border-strong);
+    }
+
+    .work-card.hidden {
+      display: none;
+    }
+
+    .work-cover-btn {
+      position: relative;
+      appearance: none;
+      border: none;
+      padding: 0;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 17px;
+      overflow: hidden;
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+      display: block;
+    }
+
+    .work-cover-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card:hover .work-cover-btn img {
+      transform: scale(1.035);
+    }
+
+    .pill-peach {
+      background-color: var(--pastel-peach-bg);
+      color: var(--pastel-peach-ink);
+    }
+
+    .work-cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 68%, rgba(12, 14, 20, 0.34) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease;
+    }
+
+    .work-card:hover .work-cover-scrim {
+      background: linear-gradient(180deg, rgba(12, 14, 20, 0.10) 0%, rgba(12, 14, 20, 0.24) 55%, rgba(12, 14, 20, 0.50) 100%);
+    }
+
+    .work-play-fab {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(185, 28, 28, 0.94);
+      color: #ffffff;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.40);
+      transform: scale(0.86);
+      opacity: 0;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .work-card:hover .work-play-fab,
+    .work-cover-btn:focus-visible .work-play-fab {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .work-status-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+    }
+
+    .work-status-pill.draft {
+      background: rgba(255, 241, 230, 0.94);
+      color: #b4430c;
+    }
+
+    .work-status-pill.published {
+      background: rgba(231, 248, 238, 0.94);
+      color: #0f7a44;
+    }
+
+    .work-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    .work-dur-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.78);
+      color: #ffffff;
+      font-family: var(--font-latin);
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .work-card-body {
+      padding: 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .work-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-issue {
+      font-family: var(--font-latin);
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .work-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.42;
+    }
+
+    .work-card-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .work-topic-mini {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--pastel-lavender-ink);
+      background: var(--pastel-lavender-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .work-open-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .work-open-link:hover {
+      color: var(--ink);
+    }
+
+    /* Next Episode Motivation Slot Card (keeps 3-col rhythm balanced!) */
+    .work-slot-card {
+      border-radius: 24px;
+      border: 1.5px dashed var(--border-strong);
+      background-color: var(--bg-subtle);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      min-height: 360px;
+      color: var(--ink-muted);
+    }
+
+    .work-slot-badge {
+      font-family: var(--font-latin);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .work-slot-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .work-slot-desc {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      max-width: 220px;
+    }
+
+    /* Video Player & Douyin Publishing Modal */
+    .work-modal-panel {
+      width: min(980px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      padding: 18px 20px 22px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .work-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .wm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wm-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wm-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .wm-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wm-mode-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .wm-mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wm-mode-btn.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wm-player-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #141210;
+      border: 1px solid var(--border);
+    }
+
+    .wm-player-stage video,
+    .wm-player-stage iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: none;
+      background: #141210;
+    }
+
+    .wm-player-stage .hidden {
+      display: none;
+    }
+
+    .wm-workbench {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .wm-box {
+      border-radius: 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wm-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wm-box-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .wm-copy-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .wm-copy-btn:hover {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
+    }
+
+    .wm-copy-text {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .wm-sub-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .wm-sub-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .wm-dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .wm-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wm-dl-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink);
+    }
+
+    .wm-dl-btn.primary {
+      grid-column: span 2;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
+    }
+
+    .wm-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
     /* Responsive */
     @media (max-width: 1100px) {
       .float-layer {
@@ -1576,6 +2123,30 @@
       .github-card-link {
         min-height: 148px;
       }
+
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .works-studio-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .works-motto {
+        text-align: left;
+      }
+
+      .wm-workbench {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1623,6 +2194,7 @@
         <a class="nav-item active" href="#hero">首屏</a>
         <a class="nav-item" href="#info">基本信息</a>
         <a class="nav-item" href="#bio">简介</a>
+        <a class="nav-item" href="#works">作品库</a>
         <a class="nav-item" href="#timeline">生活记录</a>
         <a class="nav-item" href="#photos">照片墙</a>
         <a class="nav-item" href="#contact">联系方式</a>
@@ -1665,6 +2237,7 @@
     <a class="nav-item" href="#hero">首屏</a>
     <a class="nav-item" href="#info">基本信息</a>
     <a class="nav-item" href="#bio">简介</a>
+    <a class="nav-item" href="#works">作品库</a>
     <a class="nav-item" href="#timeline">生活记录</a>
     <a class="nav-item" href="#photos">照片墙</a>
     <a class="nav-item" href="#contact">联系方式</a>
@@ -1774,7 +2347,8 @@
         <p class="hero-subtitle">在郑州做设计，白天琢磨体验，晚上琢磨吃什么。</p>
 
         <div class="hero-cta-row">
-          <a class="cta-primary" href="#timeline">生活记录</a>
+          <a class="cta-primary" href="#works">AI 作品库</a>
+          <a class="cta-secondary" href="#timeline">生活记录</a>
           <a class="cta-secondary" href="#photos">照片墙</a>
         </div>
       </div>
@@ -1889,17 +2463,62 @@
         </div>
       </section>
 
+      <!-- 3.5 AI 作品库（心理学 · 认知密码 · 抖音发布留痕台） -->
+      <section id="works" class="content-section">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <span class="section-num">03</span>
+            <h2 class="section-title">AI 作品库</h2>
+            <span class="pastel-pill pill-lavender" id="works-series-pill">心理学 · 认知密码</span>
+          </div>
+
+          <div class="photo-filters" id="works-filters" role="tablist" aria-label="作品发布状态筛选">
+            <button type="button" class="filter-btn work-filter-btn active" data-work-filter="all" role="tab" aria-selected="true">全部</button>
+            <button type="button" class="filter-btn work-filter-btn" data-work-filter="draft" role="tab" aria-selected="false">待发布</button>
+            <button type="button" class="filter-btn work-filter-btn" data-work-filter="published" role="tab" aria-selected="false">已发布</button>
+          </div>
+        </div>
+
+        <div class="works-studio-bar reveal">
+          <div class="works-stats">
+            <span class="work-stat-chip">已创作 <strong id="stat-total">0</strong></span>
+            <span class="work-stat-chip stat-draft">待发布 <strong id="stat-draft">0</strong></span>
+            <span class="work-stat-chip stat-pub">已发抖音 <strong id="stat-pub">0</strong></span>
+            <span class="work-stat-chip stat-topic" id="stat-topic">#vibe知识大赏</span>
+          </div>
+          <div class="works-motto">
+            <em>「成功的人，其实付出了很多很多很多的努力。」</em> — 黄仁勋<br />
+            云端留档 · 囤稿对照抖音进度，用看得见的复利对抗自我怀疑。
+          </div>
+        </div>
+
+        <div class="works-grid reveal" id="works-grid" aria-live="polite"></div>
+      </section>
+
       <!-- 4. 生活记录（时间线） -->
       <section id="timeline" class="content-section">
         <div class="section-header reveal">
           <div class="section-title-group">
-            <span class="section-num">03</span>
+            <span class="section-num">04</span>
             <h2 class="section-title">生活记录</h2>
           </div>
         </div>
 
         <div class="timeline-wrap reveal">
           <span class="timeline-node" aria-hidden="true"></span>
+          <article class="timeline-card">
+            <div>
+              <div class="timeline-meta">
+                <time class="timeline-date" datetime="2026-11-30">2026-11-30</time>
+                <span class="timeline-tag">创作</span>
+              </div>
+              <h3 class="timeline-title">开启全新系列：《心理学 · 认知密码》NO.01</h3>
+              <p class="timeline-body">试了复古剪纸拼贴风，用代码做出了第一条《损失厌恶》，顺手把个人小站升级成了云端作品库和抖音发布台。不想再把作品散落在本地和微信里了，把每一次尝试都留痕在这里，慢慢攒、慢慢发。</p>
+            </div>
+            <div class="timeline-art">
+              <img src="works/ep01/cover_3x4.webp" alt="心理学认知密码 NO.01 损失厌恶封面" />
+            </div>
+          </article>
           <article class="timeline-card">
             <div>
               <div class="timeline-meta">
@@ -2052,7 +2671,7 @@
       <section id="photos" class="content-section">
         <div class="section-header reveal">
           <div class="section-title-group">
-            <span class="section-num">04</span>
+            <span class="section-num">05</span>
             <h2 class="section-title">照片墙</h2>
           </div>
 
@@ -2180,7 +2799,7 @@
       <section id="contact" class="content-section">
         <div class="section-header reveal">
           <div class="section-title-group">
-            <span class="section-num">05</span>
+            <span class="section-num">06</span>
             <h2 class="section-title">联系方式</h2>
           </div>
         </div>
@@ -2304,8 +2923,77 @@
     </div>
   </div>
 
+  <!-- AI 作品视频播放 & 抖音发布台弹窗 -->
+  <div class="modal-backdrop" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="wm-title">
+    <div class="work-modal-panel">
+      <div class="wm-head">
+        <div class="wm-head-left">
+          <span class="pastel-pill pill-lavender" id="wm-issue">NO.01</span>
+          <h3 class="wm-title" id="wm-title">损失厌恶</h3>
+          <span class="pastel-pill" id="wm-status-badge">待发布</span>
+        </div>
+        <div class="wm-head-right">
+          <div class="wm-mode-tabs" role="tablist" aria-label="播放模式切换">
+            <button type="button" class="wm-mode-btn active" id="wm-mode-mp4" role="tab" aria-selected="true">原片播放</button>
+            <button type="button" class="wm-mode-btn" id="wm-mode-vibe" role="tab" aria-selected="false">Vibe 交互版</button>
+          </div>
+          <button type="button" class="lb-btn" id="wm-close" aria-label="关闭视频弹窗">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="wm-player-stage">
+        <video id="work-video" controls playsinline preload="metadata"></video>
+        <iframe id="work-vibe-frame" class="hidden" title="Vibe 交互动画预览"></iframe>
+      </div>
+
+      <div class="wm-workbench">
+        <div class="wm-box">
+          <div class="wm-box-head">
+            <span class="wm-box-label">抖音发布文案 · 手机短版（防折叠）</span>
+            <button type="button" class="wm-copy-btn" id="wm-copy-primary">一键复制文案+话题</button>
+          </div>
+          <div class="wm-copy-text" id="wm-caption-primary"></div>
+
+          <div class="wm-sub-copy">
+            <div class="wm-sub-row">
+              <span id="wm-caption-alt"></span>
+              <button type="button" class="wm-copy-btn" id="wm-copy-alt">复制备选</button>
+            </div>
+            <div class="wm-sub-row">
+              <span id="wm-pinned-comment"></span>
+              <button type="button" class="wm-copy-btn" id="wm-copy-comment">复制置顶评</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wm-box">
+          <div class="wm-box-head">
+            <span class="wm-box-label">云端原素材留档 &amp; 发布核对</span>
+            <span style="font-size:0.76rem;color:var(--ink-muted);" id="wm-created-at"></span>
+          </div>
+          <div class="wm-dl-grid">
+            <a class="wm-dl-btn primary" id="wm-dl-master" href="#" target="_blank" rel="noopener noreferrer">下载 1080p 60fps 母带 MP4</a>
+            <a class="wm-dl-btn" id="wm-dl-3x4" href="#" download>下载 3:4 封面</a>
+            <a class="wm-dl-btn" id="wm-dl-16x9" href="#" download>下载 16:9 封面</a>
+            <a class="wm-dl-btn" id="wm-open-vibe" href="#" target="_blank" rel="noopener noreferrer">新窗口打开交互版</a>
+            <button type="button" class="wm-dl-btn" id="wm-toggle-status">标记为已发抖音</button>
+          </div>
+          <div class="wm-status-row">
+            <span id="wm-notes"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="works/catalog.js"></script>
   <script>
     (function () {
       const root = document.documentElement;
@@ -2505,11 +3193,281 @@
         if (event.key === "Escape") {
           if (qrModal.classList.contains("open")) closeQrModal();
           if (photoModal.classList.contains("open")) closePhotoModal();
+          if (workModal && workModal.classList.contains("open")) closeWorkModal();
         } else if (photoModal.classList.contains("open")) {
           if (event.key === "ArrowLeft") renderLightbox(getVisibleTiles(), activePhotoIndex - 1);
           if (event.key === "ArrowRight") renderLightbox(getVisibleTiles(), activePhotoIndex + 1);
         }
       });
+
+      // AI Works Archive (3:4 Cover Grid + Video Modal + Douyin Publishing Workbench)
+      const worksGrid = document.getElementById("works-grid");
+      const workFilterBtns = Array.from(document.querySelectorAll(".work-filter-btn"));
+      const statTotal = document.getElementById("stat-total");
+      const statDraft = document.getElementById("stat-draft");
+      const statPub = document.getElementById("stat-pub");
+      const workModal = document.getElementById("work-modal");
+      const wmClose = document.getElementById("wm-close");
+      const wmIssue = document.getElementById("wm-issue");
+      const wmTitle = document.getElementById("wm-title");
+      const wmStatusBadge = document.getElementById("wm-status-badge");
+      const wmModeMp4 = document.getElementById("wm-mode-mp4");
+      const wmModeVibe = document.getElementById("wm-mode-vibe");
+      const workVideo = document.getElementById("work-video");
+      const workVibeFrame = document.getElementById("work-vibe-frame");
+      const wmCaptionPrimary = document.getElementById("wm-caption-primary");
+      const wmCaptionAlt = document.getElementById("wm-caption-alt");
+      const wmPinnedComment = document.getElementById("wm-pinned-comment");
+      const wmCopyPrimary = document.getElementById("wm-copy-primary");
+      const wmCopyAlt = document.getElementById("wm-copy-alt");
+      const wmCopyComment = document.getElementById("wm-copy-comment");
+      const wmCreatedAt = document.getElementById("wm-created-at");
+      const wmDlMaster = document.getElementById("wm-dl-master");
+      const wmDl3x4 = document.getElementById("wm-dl-3x4");
+      const wmDl16x9 = document.getElementById("wm-dl-16x9");
+      const wmOpenVibe = document.getElementById("wm-open-vibe");
+      const wmToggleStatus = document.getElementById("wm-toggle-status");
+      const wmNotes = document.getElementById("wm-notes");
+
+      const WORKS_STORAGE_KEY = "shh-works-status-v1";
+      const catalog = Array.isArray(window.WORKS_CATALOG) ? window.WORKS_CATALOG : [];
+      let currentWorkFilter = "all";
+      let activeWork = null;
+
+      function loadStatusOverrides() {
+        try {
+          return JSON.parse(localStorage.getItem(WORKS_STORAGE_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveStatusOverride(id, status) {
+        const map = loadStatusOverrides();
+        map[id] = status;
+        try {
+          localStorage.setItem(WORKS_STORAGE_KEY, JSON.stringify(map));
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function getWorkStatus(item) {
+        const overrides = loadStatusOverrides();
+        return overrides[item.id] || item.status || "draft";
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(okMsg); },
+            function () { fallbackCopy(text, okMsg); }
+          );
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(okMsg); } catch (e) { showToast("复制失败，请手动选中复制"); }
+        document.body.removeChild(ta);
+      }
+
+      function updateWorkStats() {
+        let draftCount = 0;
+        let pubCount = 0;
+        catalog.forEach(function (item) {
+          if (getWorkStatus(item) === "published") pubCount++;
+          else draftCount++;
+        });
+        if (statTotal) statTotal.textContent = String(catalog.length);
+        if (statDraft) statDraft.textContent = String(draftCount);
+        if (statPub) statPub.textContent = String(pubCount);
+      }
+
+      function renderWorksGrid() {
+        if (!worksGrid) return;
+        worksGrid.innerHTML = "";
+        updateWorkStats();
+
+        const filtered = catalog.filter(function (item) {
+          if (currentWorkFilter === "all") return true;
+          return getWorkStatus(item) === currentWorkFilter;
+        });
+
+        filtered.forEach(function (item) {
+          const st = getWorkStatus(item);
+          const isPub = st === "published";
+          const card = document.createElement("article");
+          card.className = "work-card";
+          card.innerHTML =
+            '<button type="button" class="work-cover-btn" aria-label="播放 ' + item.title + '">' +
+              '<img src="' + item.cover3x4 + '" alt="' + item.title + ' 3:4 封面" loading="lazy" />' +
+              '<span class="work-cover-scrim">' +
+                '<span class="work-play-fab" aria-hidden="true">' +
+                  '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"></polygon></svg>' +
+                '</span>' +
+              '</span>' +
+              '<span class="work-status-pill ' + (isPub ? "published" : "draft") + '">' +
+                '<span class="work-status-dot"></span>' +
+                (isPub ? "已发抖音" : "待发布") +
+              '</span>' +
+              '<span class="work-dur-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>' + item.duration + '</span>' +
+            '</button>' +
+            '<div class="work-card-body">' +
+              '<div class="work-meta-line">' +
+                '<span class="work-issue">' + item.issue + ' · ' + item.series + '</span>' +
+                '<span>' + item.createdAt + '</span>' +
+              '</div>' +
+              '<h3 class="work-card-title">' + item.shortTitle + '</h3>' +
+              '<div class="work-card-foot">' +
+                '<span class="work-topic-mini">' + (item.hashtags[0] || "#vibe知识大赏") + '</span>' +
+                '<button type="button" class="work-open-link">文案 &amp; 下载 →</button>' +
+              '</div>' +
+            '</div>';
+
+          card.querySelector(".work-cover-btn").addEventListener("click", function () {
+            openWorkModal(item, true);
+          });
+          card.querySelector(".work-open-link").addEventListener("click", function () {
+            openWorkModal(item, false);
+          });
+          worksGrid.appendChild(card);
+        });
+
+        // Motivation next-episode slot when showing all or draft
+        if (currentWorkFilter !== "published") {
+          const nextNum = String(catalog.length + 1).padStart(2, "0");
+          const slot = document.createElement("div");
+          slot.className = "work-slot-card";
+          slot.innerHTML =
+            '<span class="work-slot-badge">NO.' + nextNum + ' · 下一期空位</span>' +
+            '<div class="work-slot-title">持续创作中</div>' +
+            '<p class="work-slot-desc">做出下一条，就在这里点亮一张新的 3:4 封面。</p>';
+          worksGrid.appendChild(slot);
+        } else if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "work-slot-card";
+          empty.innerHTML =
+            '<span class="work-slot-badge">等待首条上线</span>' +
+            '<div class="work-slot-title">还没有标记已发布的视频</div>' +
+            '<p class="work-slot-desc">去「待发布」点开作品复制文案发抖音，发完点一下「标记为已发抖音」就能在这里对照留痕。</p>';
+          worksGrid.appendChild(empty);
+        }
+      }
+
+      function setPlayerMode(mode) {
+        if (!activeWork) return;
+        const isVibe = mode === "vibe";
+        wmModeMp4.classList.toggle("active", !isVibe);
+        wmModeMp4.setAttribute("aria-selected", String(!isVibe));
+        wmModeVibe.classList.toggle("active", isVibe);
+        wmModeVibe.setAttribute("aria-selected", String(isVibe));
+        workVideo.classList.toggle("hidden", isVibe);
+        workVibeFrame.classList.toggle("hidden", !isVibe);
+
+        if (isVibe) {
+          workVideo.pause();
+          if (workVibeFrame.getAttribute("src") !== activeWork.vibeUrl) {
+            workVibeFrame.setAttribute("src", activeWork.vibeUrl);
+          }
+        } else {
+          try { if (workVibeFrame.contentWindow) workVibeFrame.contentWindow.postMessage("pause", "*"); } catch (e) {}
+        }
+      }
+
+      function syncModalStatus(item) {
+        const isPub = getWorkStatus(item) === "published";
+        wmStatusBadge.textContent = isPub ? "已发抖音" : "待发布 · 囤稿中";
+        wmStatusBadge.className = "pastel-pill " + (isPub ? "pill-mint" : "pill-peach");
+        wmToggleStatus.textContent = isPub ? "改回待发布" : "标记为已发抖音";
+      }
+
+      function openWorkModal(item, autoPlay) {
+        activeWork = item;
+        wmIssue.textContent = item.issue + " · " + item.series;
+        wmTitle.textContent = item.shortTitle;
+        syncModalStatus(item);
+
+        wmCaptionPrimary.textContent = item.captionPrimary;
+        wmCaptionAlt.textContent = "备选：" + item.captionAlt.replace(/\n+/g, " ");
+        wmPinnedComment.textContent = "置顶评：" + item.pinnedComment;
+        wmCreatedAt.textContent = item.createdAt + " · " + item.aspect;
+        wmDlMaster.href = item.videoMasterUrl;
+        wmDlMaster.textContent = "下载 1080p 60fps 母带 MP4 (" + item.videoMasterSize + ")";
+        wmDl3x4.href = item.cover3x4Download;
+        wmDl16x9.href = item.cover16x9Download;
+        wmOpenVibe.href = item.vibeUrl;
+        wmNotes.textContent = item.notes;
+
+        workVideo.poster = item.cover16x9;
+        if (workVideo.getAttribute("src") !== item.videoWeb) {
+          workVideo.setAttribute("src", item.videoWeb);
+          workVideo.load();
+        } else {
+          workVideo.currentTime = 0;
+        }
+        setPlayerMode("mp4");
+        workModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        if (autoPlay) {
+          workVideo.play().catch(function () {});
+        }
+        wmClose.focus();
+      }
+
+      function closeWorkModal() {
+        workModal.classList.remove("open");
+        document.body.style.overflow = "";
+        workVideo.pause();
+        try { if (workVibeFrame.contentWindow) workVibeFrame.contentWindow.postMessage("pause", "*"); } catch (e) {}
+      }
+
+      if (workModal) {
+        wmClose.addEventListener("click", closeWorkModal);
+        workModal.addEventListener("click", function (event) {
+          if (event.target === workModal) closeWorkModal();
+        });
+        wmModeMp4.addEventListener("click", function () { setPlayerMode("mp4"); });
+        wmModeVibe.addEventListener("click", function () { setPlayerMode("vibe"); });
+        wmCopyPrimary.addEventListener("click", function () {
+          if (activeWork) copyText(activeWork.captionPrimary, "已复制主推文案与 #vibe知识大赏 话题");
+        });
+        wmCopyAlt.addEventListener("click", function () {
+          if (activeWork) copyText(activeWork.captionAlt, "已复制备选极简文案");
+        });
+        wmCopyComment.addEventListener("click", function () {
+          if (activeWork) copyText(activeWork.pinnedComment, "已复制置顶评论互动钩子");
+        });
+        wmToggleStatus.addEventListener("click", function () {
+          if (!activeWork) return;
+          const next = getWorkStatus(activeWork) === "published" ? "draft" : "published";
+          saveStatusOverride(activeWork.id, next);
+          syncModalStatus(activeWork);
+          renderWorksGrid();
+          showToast(next === "published" ? "已在本机标记为「已发抖音」" : "已改回「待发布」");
+        });
+      }
+
+      workFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentWorkFilter = btn.getAttribute("data-work-filter") || "all";
+          workFilterBtns.forEach(function (b) {
+            const on = b === btn;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          renderWorksGrid();
+        });
+      });
+
+      renderWorksGrid();
 
       // Scroll progress, sticky header shadow & active nav highlight
       const sections = Array.from(document.querySelectorAll("main section[id]"));
