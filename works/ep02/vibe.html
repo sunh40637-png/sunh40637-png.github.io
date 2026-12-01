@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NO.02 聚光灯效应 · Vibe 交互版</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: #141210;
+    color: #F4EFE2;
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px 16px;
+    gap: 10px;
+  }
+  .stage-shell {
+    position: relative;
+    width: min(100%, 1160px);
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #8B765E;
+    cursor: pointer;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  }
+  #stage { width: 100%; height: 100%; display: block; }
+  .play-overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(18, 12, 6, 0.24); transition: opacity 0.2s ease; pointer-events: none;
+  }
+  .play-overlay.hidden { opacity: 0; }
+  .play-circle {
+    width: 74px; height: 74px; border-radius: 50%; background: rgba(185, 28, 28, 0.92);
+    border: 3px solid #FAF5E8; display: flex; align-items: center; justify-content: center;
+  }
+  .play-tri {
+    width: 0; height: 0; border-left: 22px solid #FAF5E8;
+    border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px;
+  }
+  .controls {
+    width: min(100%, 1160px); background: #211D19; border: 1px solid #3A322B;
+    border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  button.btn {
+    background: #B91C1C; color: #FAF5E8; border: none; border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  button.btn-sec {
+    background: #322B24; color: #EAE1CE; border: 1px solid #4A4036; border-radius: 7px;
+    padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.btn-sec.active { background: #F4C44E; color: #24190C; border-color: #F4C44E; }
+  .scrubber { flex: 1; min-width: 140px; accent-color: #D49E35; cursor: pointer; }
+  .timecode { font-family: ui-monospace, monospace; font-size: 12px; color: #DFD5C0; }
+  .lab-row { justify-content: space-between; font-size: 12px; color: #CBBFA8; border-top: 1px solid #342D26; padding-top: 8px; }
+  .lab-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lab-ctrl input { width: 110px; accent-color: #B91C1C; }
+</style>
+</head>
+<body>
+  <div class="stage-shell" id="shell">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div class="play-overlay" id="overlay"><div class="play-circle"><div class="play-tri"></div></div></div>
+  </div>
+  <div class="controls">
+    <div class="row">
+      <button class="btn" id="playBtn">▶ 播放</button>
+      <button class="btn-sec" id="restartBtn">↺ 重播</button>
+      <input type="range" class="scrubber" id="scrub" min="0" max="57.278" step="0.01" value="0" />
+      <span class="timecode" id="timecode">00.00 / 57.28s</span>
+    </div>
+    <div class="row" id="chapters"></div>
+    <div class="row lab-row">
+      <span>Vibe 实时引擎 · 0秒首帧直出 · 60fps 代码驱动</span>
+      <div class="lab-ctrl">
+        <label for="pctSlider">Act 2 主观预估：</label>
+        <input type="range" id="pctSlider" min="25" max="60" step="1" value="50" />
+        <button class="btn-sec" id="switchToggleBtn">拨动总闸</button>
+        <button class="btn-sec" id="autoBtn">自动</button>
+      </div>
+    </div>
+  </div>
+  <audio id="audio" src="audio_master.mp3" preload="auto"></audio>
+  <script src="timeline_data.js"></script>
+  <script src="engine.js"></script>
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const scrub = document.getElementById('scrub');
+    const timecode = document.getElementById('timecode');
+    const overlay = document.getElementById('overlay');
+    const shell = document.getElementById('shell');
+    const chaptersEl = document.getElementById('chapters');
+    const pctSlider = document.getElementById('pctSlider');
+    const switchToggleBtn = document.getElementById('switchToggleBtn');
+    const autoBtn = document.getElementById('autoBtn');
+    const DATA = window.TIMELINE_DATA;
+    const TOTAL = DATA.total_duration;
+    scrub.max = TOTAL.toFixed(3);
+    let ASSETS = null, perceivedPct = null, forceLightsOff = null, curT = 0;
+
+    const chapters = [
+      { label: '1 · 0秒首帧', t: 0.0 },
+      { label: '2 · 康奈尔实验', t: DATA.beats.act2_start },
+      { label: '3 · 全场打光', t: DATA.beats.act3_start },
+      { label: '4 · 三大内耗', t: DATA.beats.act4_start },
+      { label: '5 · 关灯金句', t: DATA.beats.act5_start },
+    ];
+    chapters.forEach((ch) => {
+      const btn = document.createElement('button');
+      btn.className = 'btn-sec';
+      btn.textContent = ch.label;
+      btn.onclick = () => { curT = ch.t; audio.currentTime = ch.t; draw(curT); };
+      chaptersEl.appendChild(btn);
+    });
+
+    function loadImg(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+    function draw(t) {
+      if (!ASSETS) return;
+      window.VibeEngine.renderFrame(ctx, t, ASSETS, DATA, { perceivedPct, forceLightsOff });
+      scrub.value = t.toFixed(2);
+      timecode.textContent = `${t.toFixed(2).padStart(5, '0')} / ${TOTAL.toFixed(2)}s`;
+      const btns = chaptersEl.querySelectorAll('button');
+      let idx = 0;
+      chapters.forEach((c, i) => { if (t >= c.t - 0.1) idx = i; });
+      btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+    function togglePlay() {
+      if (audio.paused) {
+        if (audio.currentTime >= TOTAL - 0.1) audio.currentTime = 0;
+        audio.play();
+      } else { audio.pause(); }
+    }
+    playBtn.onclick = togglePlay;
+    shell.onclick = togglePlay;
+    restartBtn.onclick = () => { audio.currentTime = 0; curT = 0; audio.play(); };
+    scrub.oninput = () => { curT = parseFloat(scrub.value); audio.currentTime = curT; draw(curT); };
+    pctSlider.oninput = () => {
+      perceivedPct = parseInt(pctSlider.value, 10);
+      if (curT < DATA.beats.guess_half || curT > DATA.beats.act3_start) { curT = DATA.beats.only_23 + 0.6; audio.currentTime = curT; }
+      draw(curT);
+    };
+    switchToggleBtn.onclick = () => {
+      forceLightsOff = forceLightsOff === null ? true : !forceLightsOff;
+      switchToggleBtn.classList.toggle('active', forceLightsOff);
+      if (curT < DATA.beats.act5_start || curT > DATA.beats.no_audience - 0.2) { curT = DATA.beats.dont_rem + 0.5; audio.currentTime = curT; }
+      draw(curT);
+    };
+    autoBtn.onclick = () => {
+      perceivedPct = null;
+      forceLightsOff = null;
+      switchToggleBtn.classList.remove('active');
+      draw(curT);
+    };
+    audio.addEventListener('play', () => { playBtn.textContent = '⏸ 暂停'; overlay.classList.add('hidden'); });
+    audio.addEventListener('pause', () => { playBtn.textContent = '▶ 播放'; overlay.classList.remove('hidden'); });
+    window.addEventListener('message', (e) => { if (e.data === 'pause') audio.pause(); });
+    function tick() { if (!audio.paused) { curT = audio.currentTime; draw(curT); } requestAnimationFrame(tick); }
+    (async () => {
+      await document.fonts.ready;
+      const [bg, happy, shocked, hand, spotlight, passerby] = await Promise.all([
+        loadImg('assets/bg_kraft_1080p.jpg'),
+        loadImg('assets/cutout_happy.png'),
+        loadImg('assets/cutout_shocked.png'),
+        loadImg('assets/cutout_hand.png'),
+        loadImg('assets/cutout_spotlight.png'),
+        loadImg('assets/cutout_passerby.png'),
+      ]);
+      ASSETS = { bg, happy, shocked, hand, spotlight, passerby };
+      draw(0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

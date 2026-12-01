@@ -10,6 +10,33 @@ window.WORKS_META = {
 
 window.WORKS_CATALOG = [
   {
+    id: "ep02",
+    issue: "NO.02",
+    series: "心理学 · 认知密码",
+    title: "聚光灯效应：你尴尬了一整晚的事，其实根本没人记得",
+    shortTitle: "尴尬了一整晚，其实根本没人记得",
+    summary: "康奈尔大学经典「浮夸短袖」实验复古剪纸科普：为什么你以为一半人在看你，实际只有 23%——其实身边的每个人，都在忙着给自己打光。",
+    status: "draft",
+    createdAt: "2026-12-01",
+    publishedAt: "",
+    douyinUrl: "",
+    duration: "00:57",
+    aspect: "16:9 横版 · 60fps",
+    cover3x4: "works/ep02/cover_3x4.webp",
+    cover3x4Download: "works/ep02/cover_3x4.png",
+    cover16x9: "works/ep02/cover_16x9.webp",
+    cover16x9Download: "works/ep02/cover_16x9.png",
+    videoWeb: "works/ep02/ep02_web.mp4",
+    videoMasterUrl: "https://github.com/sunh40637-png/sunh40637-png.github.io/releases/download/works-ep02/ep02_spotlight_effect_1080p_60fps.mp4",
+    videoMasterSize: "29.5 MB",
+    vibeUrl: "works/ep02/vibe.html",
+    hashtags: ["#vibe知识大赏", "#心理学", "#聚光灯效应", "#认知密码"],
+    captionPrimary: "第2集｜你尴尬了一整晚的事，其实根本没人记得。「聚光灯效应」\n#vibe知识大赏 #心理学 #聚光灯效应 #认知密码",
+    captionAlt: "第2集｜身边的每个人都在给自己打光，其实根本没那么多观众。\n#vibe知识大赏 #心理学 #聚光灯效应 #自我内耗",
+    pinnedComment: "你最近一次觉得「社死」、结果后来发现根本没人注意的瞬间是什么？评论区聊聊，大家一起松口气。",
+    notes: "首次启用 0 秒首帧直出探照灯钩子 + 康奈尔 50% vs 23% 实验 + 全场 7 束打光反转 + 黄铜总闸关灯收尾。"
+  },
+  {
     id: "ep01",
     issue: "NO.01",
     series: "心理学 · 认知密码",
