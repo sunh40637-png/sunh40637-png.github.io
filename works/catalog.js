@@ -10,6 +10,33 @@ window.WORKS_META = {
 
 window.WORKS_CATALOG = [
   {
+    id: "ep03",
+    issue: "NO.03",
+    series: "商业心理 · 店长实战",
+    title: "诱饵效应：你和对门老王各开一家影院，不降价怎么把 35 块大桶卖爆？",
+    shortTitle: "不降一分钱，怎么把大桶卖爆？",
+    summary: "你和对门老王的影院爆米花实战对比：老王降价到 28 每桶少赚 7 块，你一分没降反加 32 块中桶诱饵，让原本只花 15 块的顾客笑呵呵掏了 35。杜克大学休伯教授 1982 年经典发现，拆穿奶茶、手机与会员套路。",
+    status: "draft",
+    createdAt: "2026-12-01",
+    publishedAt: "",
+    douyinUrl: "",
+    duration: "01:10",
+    aspect: "16:9 横版 · 60fps",
+    cover3x4: "works/ep03/cover_3x4.webp",
+    cover3x4Download: "works/ep03/cover_3x4.png",
+    cover16x9: "works/ep03/cover_16x9.webp",
+    cover16x9Download: "works/ep03/cover_16x9.png",
+    videoWeb: "works/ep03/ep03_web.mp4",
+    videoMasterUrl: "https://github.com/sunh40637-png/sunh40637-png.github.io/releases/download/works-ep03/ep03_decoy_effect_1080p_60fps.mp4",
+    videoMasterSize: "48.7 MB",
+    vibeUrl: "works/ep03/vibe.html",
+    hashtags: ["#vibe知识大赏", "#营销心理学", "#诱饵效应", "#商业思维"],
+    captionPrimary: "第3集｜你和老王各开一家影院，不降价怎么把35块大桶卖爆？\n#vibe知识大赏 #营销心理学 #诱饵效应 #商业思维",
+    captionAlt: "第3集｜一分钱没降，加个32块中桶，35块大桶反而卖爆了！\n#vibe知识大赏 #消费心理 #营销套路 #商业思维",
+    pinnedComment: "你平时买奶茶、挑手机或者开会员时，最容易为哪一档「加几块钱直接升级」买单？评论区聊聊。",
+    notes: "升级版复古剪纸拼贴 2.0：13 镜高频快切 + 中式半调人物（对门老王 / 机智的你 / 抱大桶顾客）+ 10fps 停格抖动与剪刀/硬币/贴胶带微动效 + 挑高思源宋体关键词 & 46px MiSans 字幕。"
+  },
+  {
     id: "ep02",
     issue: "NO.02",
     series: "心理学 · 认知密码",
