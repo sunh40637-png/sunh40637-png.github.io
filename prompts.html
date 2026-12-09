@@ -2367,9 +2367,12 @@
         applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
       }, { threshold: 0.08 });
       document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+      setTimeout(function () {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+      }, 900);
     })();
   </script>
 
